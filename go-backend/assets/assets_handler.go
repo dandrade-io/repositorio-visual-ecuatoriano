@@ -25,7 +25,7 @@ func (h *Handler) Upload(w http.ResponseWriter, r *http.Request) error {
 	claim, _ := transporthttp.ClaimsFrom(r.Context())
 	userID, _ := uuid.Parse(claim.Subject)
 
-	embed := true
+	embed := false
 	if val, err := strconv.ParseBool(r.URL.Query().Get("embed")); err == nil {
 		embed = val
 	}

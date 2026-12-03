@@ -8,7 +8,7 @@ import { Component, output, signal } from '@angular/core';
       #inputFile
       type="file"
       class="hidden"
-      accept="image/*"
+      accept="image/*,audio/*"
       (change)="onFileSelected(inputFile)"
     />
     <button

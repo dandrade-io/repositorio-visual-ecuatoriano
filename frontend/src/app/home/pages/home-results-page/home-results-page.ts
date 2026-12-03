@@ -40,16 +40,16 @@ export class HomeResultsPage {
         return this.albumCoverService.fetchSummary(10);
       }
 
-      console.log(params.asset);
+      const modality = params.model == 'clamp3' ? 'audio' : 'image';
 
       if (params.asset) {
         return this.assetsService
-          .searchByAsset(params.asset, 'image', params.model, 10)
+          .searchByAsset(params.asset, modality, params.model, 10)
           .pipe(map(ArtworkMapper.fromAssetSearchResponse));
       }
 
       return this.assetsService
-        .search({ q: params.query, kind: 'image', model: params.model, limit: 10 })
+        .search({ q: params.query, kind: modality, model: params.model, limit: 10 })
         .pipe(map(ArtworkMapper.fromAssetSearchResponse));
     },
   });
